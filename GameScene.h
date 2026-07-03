@@ -3,7 +3,7 @@
 #include <KamataEngine.h>
 
 //#include "DrawNumber.h"
-//#include "GraphBar.h"
+#include "GraphBar.h"
 #include "Player.h"
 #include "Stage.h"
 
@@ -37,10 +37,10 @@ private:
 	// オブジェクト
 	Stage* stage_ = nullptr;
 	Player* player_ = nullptr;
-	//GraphBar* graphBar_ = nullptr;
+	GraphBar* graphBar_ = nullptr;
 	//DrawNumber* drawNumber_ = nullptr;
 
 	// ゲームデータ
-	uint32_t hp_ = 200;
+	int hp_ = 200;
 	uint32_t gameScore_ = 0;
 };

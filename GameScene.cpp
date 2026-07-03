@@ -6,7 +6,7 @@ using namespace KamataEngine;
 GameScene::~GameScene() {
 	delete stage_;
 	delete player_;
-	//delete graphBar_;
+	delete graphBar_;
 	//delete drawNumber_;
 
 	delete modelPlayer_;
@@ -16,7 +16,7 @@ GameScene::~GameScene() {
 void GameScene::Initialize() {
 	// ファイル名を指定してテクスチャを読み込む
 	textureHandleStage_ = TextureManager::Load("stage.png");
-	//textureHandleGraph_ = TextureManager::Load("white1x1.png");
+	textureHandleGraph_ = TextureManager::Load("white1x1.png");
 	//textureHandleNumber_ = TextureManager::Load("number.png");
 	// 3Dモデルの生成
 	modelPlayer_ = Model::CreateFromOBJ("player");
@@ -29,8 +29,8 @@ void GameScene::Initialize() {
 	stage_->Initialize(textureHandleStage_);
 	player_ = new Player();
 	player_->Initialize(modelPlayer_);
-	//graphBar_ = new GraphBar();
-	//graphBar_->Initialize(textureHandleGraph_);
+	graphBar_ = new GraphBar();
+	graphBar_->Initialize(textureHandleGraph_);
 	//drawNumber_ = new DrawNumber();
 	//drawNumber_->Initialize(textureHandleNumber_);
 }
@@ -45,7 +45,7 @@ void GameScene::Update() {
 
 	stage_->Update();
 	player_->Update();
-	//graphBar_->Update(hp_);
+	graphBar_->Update(hp_);
 	//drawNumber_->Update(gameScore_);
 }
 
@@ -76,7 +76,7 @@ void GameScene::Draw() {
 	// スプライト描画前処理
 	Sprite::PreDraw(dxCommon->GetCommandList());
 
-	//graphBar_->Draw();
+	graphBar_->Draw();
 	//drawNumber_->Draw();
 
 	// スプライト描画後処理
