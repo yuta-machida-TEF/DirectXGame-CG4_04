@@ -26,7 +26,7 @@ void TitleScene::Initialize() {
 
 // 更新
 void TitleScene::Update() {
-	// タイマーカウント
+	// //タイマーカウント
 	// if (Input::GetInstance()->PushKey(DIK_SPACE)) {
 	//}
 	// else {
