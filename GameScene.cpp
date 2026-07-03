@@ -5,7 +5,7 @@ using namespace KamataEngine;
 // デストラクタ
 GameScene::~GameScene() {
 	delete stage_;
-	//delete player_;
+	delete player_;
 	//delete graphBar_;
 	//delete drawNumber_;
 
@@ -27,8 +27,8 @@ void GameScene::Initialize() {
 
 	stage_ = new Stage();
 	stage_->Initialize(textureHandleStage_);
-	//player_ = new Player();
-	//player_->Initialize(modelPlayer_);
+	player_ = new Player();
+	player_->Initialize(modelPlayer_);
 	//graphBar_ = new GraphBar();
 	//graphBar_->Initialize(textureHandleGraph_);
 	//drawNumber_ = new DrawNumber();
@@ -44,7 +44,7 @@ void GameScene::Update() {
 	gameScore_++;
 
 	stage_->Update();
-	//player_->Update();
+	player_->Update();
 	//graphBar_->Update(hp_);
 	//drawNumber_->Update(gameScore_);
 }
@@ -68,7 +68,7 @@ void GameScene::Draw() {
 	Model::PreDraw();
 
 	// ここに3Dモデルインスタンスの描画処理を記述する
-	//player_->Draw(camera_);
+	player_->Draw(camera_);
 
 	// 3Dモデル描画後処理
 	Model::PostDraw();

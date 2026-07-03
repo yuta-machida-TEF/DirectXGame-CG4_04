@@ -4,7 +4,7 @@
 
 //#include "DrawNumber.h"
 //#include "GraphBar.h"
-//#include "Player.h"
+#include "Player.h"
 #include "Stage.h"
 
 
@@ -36,7 +36,7 @@ private:
 
 	// オブジェクト
 	Stage* stage_ = nullptr;
-	//Player* player_ = nullptr;
+	Player* player_ = nullptr;
 	//GraphBar* graphBar_ = nullptr;
 	//DrawNumber* drawNumber_ = nullptr;
 
